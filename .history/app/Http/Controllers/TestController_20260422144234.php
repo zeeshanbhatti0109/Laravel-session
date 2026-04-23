@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class TestController extends Controller
+{
+    public function index()
+    {
+        $value = session()->all();
+        dd($value);
+        // $value = session()->except(['name','zeeshan']);
+        // $value = session()->only(['name','zeeshan']);
+        // dd($value);
+
+        // $value= Session()->get('name');
+        // $value = session('name',"hello");
+        // echo $value;
+
+        // if (session()->has('learning')) {
+        //     $value = Session()->get('learning');
+        //     echo $value;
+        // } else {
+        //     echo "this key is not existed";
+        // }
+    }
+
+    public function storeSession(Request $request)
+    {
+        session([
+            'name' => 'Zeeshan Shani',
+            'zeeshan' => 'software developer',
+            'learning' => NULL,
+        ]);
+
+        // $request->session()->put('zeeshan', 'software developer');
+
+        return redirect('/');
+    }
+
+    public function deleteSession()
+    {
+        session()->flush();
+
+        // session()->forget(['name','zeeshan']);
+
+        return redirect('/');
+    }
+}
